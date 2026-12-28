@@ -7,6 +7,7 @@ An adjustable flat sheet of cloth for Blender, sewn from strips: canvas sheets, 
 - **Really sewn:** seams, hems, patches and every stitch are modelled
 - **Stitched holes** for ropes, all round the edge
 - **Any cloth:** thin canvas or thick blanket
+- **Blankets too:** raw edges, stripes and points
 - **Three detail levels:** for 4K close-ups, normal shots and backgrounds
 - **CC0:** free for anything, with no credit needed
 
@@ -36,6 +37,10 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Patches, Patch size | How many repairs, and how big |
 | Creases | Soft unevenness |
 | Dirt | Dirt along edges, seams and in patches |
+| Hemmed | Off leaves the edges raw, like a thick blanket |
+| Stripe, Stripe place | The stripe at each end: how wide, and how far in. 0 has none |
+| Points | Short lines at one corner. On old trade blankets they showed the size |
+| Rounded corners, Wavy edges | A worn, less perfect outline |
 | Cloth, Thread | The materials |
 | Detail | Hero, Standard or Background |
 
@@ -48,6 +53,7 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Small sheet 1500 | 1.5 × 1.5 m | Covering a load |
 | Patched sheet 2400 | 2.4 × 2 m | Old and much repaired |
 | Blanket 1700 | 1.7 × 2.1 m | Thick, with no holes |
+| Point blanket 1370 | 1.37 × 1.83 m | A striped trade blanket with raw edges |
 
 Names, sizes and origins match in every file, so you can swap one level for another.
 
@@ -65,16 +71,16 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 
 ## Draping it
 
-It's a finished, solid sheet, so it's too heavy to simulate directly. Instead, simulate a plain grid of the same size, then bend the sheet to match. [Canvas shelter](https://github.com/StoryUniverseStudio/canvas-shelter) does this, and its scripts show how.
+It's a finished, solid sheet, so it's too heavy to simulate directly. Instead, simulate a plain grid of the same size, then bend the sheet to match. [Canvas shelter](https://github.com/StoryUniverseStudio/canvas-shelter) does this, and its scripts show how. [Wool blanket](https://github.com/StoryUniverseStudio/wool-blanket) shows how to fold it and roll it up.
 
 ## Using your own materials
 
-- Three point attributes, from 0 to 1, are there for your materials to use: `grime`, `tone`, which is different for each strip, and `cavity`, which is always 0 for now.
+- Four point attributes, from 0 to 1, are there for your materials to use: `grime`, `stripe`, which is above 0.5 inside a stripe or point, `tone`, which is different for each strip, and `cavity`, which is always 0 for now.
 - The UV map is called `UVMap`. One unit is 1 metre, with U along the strips.
 
 ## Getting the Hero file
 
-`Cloth sheet - Hero.blend` is 66 MB, so it's attached to the [release](https://github.com/StoryUniverseStudio/cloth-sheet/releases) and doesn't come with a clone. Either:
+`Cloth sheet - Hero.blend` is 77 MB, so it's attached to the [release](https://github.com/StoryUniverseStudio/cloth-sheet/releases) and doesn't come with a clone. Either:
 
 - **Use the tool:** put [Asset format](https://github.com/StoryUniverseStudio/asset-format) beside this folder and run `python3 asset-format/asset_tool.py fetch cloth-sheet`. It downloads the file and checks it.
 - **Or by hand:** download `Cloth.sheet.-.Hero.blend` from the release, rename it to `Cloth sheet - Hero.blend`, and put it in this folder.
@@ -115,4 +121,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** adds Hemmed, Stripe, Stripe place, Points, Rounded corners, Wavy edges and Point blanket 1370. With their starting values, the shape is exactly as it was
 - **1.0.0:** first version

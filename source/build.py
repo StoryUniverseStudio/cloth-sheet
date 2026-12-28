@@ -18,6 +18,7 @@ READY_MADE = [   # name, settings, levels
     ('Small sheet 1500', dict(Width=1.5, Length=1.5, Strip_width=.75, Hole_spacing=.5, Patches=1), ALL),
     ('Patched sheet 2400', dict(Width=2.4, Length=2., Patches=7, Dirt=1., Creases=.8), ALL),
     ('Blanket 1700', dict(Width=1.7, Length=2.1, Thickness=.0035, Strip_width=.85, Hem=.014, Holes=False, Patches=1, Dirt=.3), ALL),
+    ('Point blanket 1370', dict(Width=1.37, Length=1.83, Thickness=.004, Strip_width=2., Holes=False, Hemmed=False, Patches=0, Creases=.3, Dirt=.6, Stripe=.075, Stripe_place=.14, Points=3, Rounded_corners=.03, Wavy_edges=.7), ALL),
 ]
 FILES = [(l, l, lambda n: True) for l in ALL]   # file suffix, level, which ready-made pieces
 

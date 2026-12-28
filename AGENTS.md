@@ -44,7 +44,8 @@ for name, value in settings.items():
 - **Holes** go right through. They're in the middle of the hem, including at the corners. Background has none.
 - **It's made of separate closed pieces** that overlap: the sheet, seams, hems, patches, stitches and rings. All of them move together if you deform the sheet by position.
 - **Materials:** two slots, set through the **Cloth** and **Thread** sockets.
-- **Attributes:** `grime`, `tone` and `cavity`, all on points, 0 to 1.
+- **Attributes:** `grime`, `tone`, `cavity` and `stripe`, all on points, 0 to 1. `stripe` slopes evenly across each edge, and 0.5 is the edge itself.
+- **Point blanket 1370** is one closed piece, with no hems or stitches. The stripes are only in the attribute, so they need a material that reads it, such as [Wool](https://github.com/StoryUniverseStudio/wool).
 - **UVs:** `UVMap`, where 1 unit is 1 metre.
 - **Detail levels:** Hero, Standard and Background share the same names, sizes and origins, so they can be swapped.
 

@@ -4,7 +4,7 @@
   "name": "cloth-sheet",
   "title": "Cloth sheet",
   "description": "An adjustable flat sheet of cloth for Blender, sewn from strips: canvas sheets, blankets and covers.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/cloth-sheet",
@@ -13,8 +13,8 @@
   },
   "release_files": {
     "Cloth sheet - Hero.blend": {
-      "size": 65980570,
-      "sha256": "cf034887898ec4627dfb161bd4fb57d21d7de630be98bb6e179a30c8262fe880"
+      "size": 76799295,
+      "sha256": "ea4ed4ec0b22813c15ae804256e07871b9811d8c25551801b2f085b877f93e53"
     }
   }
 }

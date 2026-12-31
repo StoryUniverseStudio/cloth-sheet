@@ -1,31 +1,190 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "cloth-sheet",
   "title": "Cloth sheet",
   "description": "An adjustable flat sheet of cloth for Blender, sewn from strips: canvas sheets, blankets and covers.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/cloth-sheet",
-  "tags": [
-    "blanket",
-    "canvas",
-    "cloth",
-    "fabric",
-    "sewn",
-    "sheet",
-    "stitching",
-    "tarp"
-  ],
+  "tags": ["blanket", "canvas", "cloth", "fabric", "sewn", "sheet", "stitching", "tarp"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
-  "release_files": {
-    "Cloth sheet - Hero.blend": {
-      "size": 76799295,
-      "sha256": "ea4ed4ec0b22813c15ae804256e07871b9811d8c25551801b2f085b877f93e53"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {
+      "id": "canvas-sheet-3100",
+      "name": "Canvas sheet 3100",
+      "offer": {"kind": "node_group", "name": "Cloth sheet"},
+      "settings": {"Seed": 1}
+    },
+    {
+      "id": "small-sheet-1500",
+      "name": "Small sheet 1500",
+      "offer": {"kind": "node_group", "name": "Cloth sheet"},
+      "settings": {"Seed": 2, "Width": 1.5, "Length": 1.5, "Strip width": 0.75, "Hole spacing": 0.5, "Patches": 1}
+    },
+    {
+      "id": "patched-sheet-2400",
+      "name": "Patched sheet 2400",
+      "offer": {"kind": "node_group", "name": "Cloth sheet"},
+      "settings": {"Seed": 3, "Width": 2.4, "Length": 2.0, "Patches": 7, "Dirt": 1.0, "Creases": 0.8}
+    },
+    {
+      "id": "blanket-1700",
+      "name": "Blanket 1700",
+      "offer": {"kind": "node_group", "name": "Cloth sheet"},
+      "settings": {
+        "Seed": 4,
+        "Width": 1.7,
+        "Length": 2.1,
+        "Thickness": 0.0035,
+        "Strip width": 0.85,
+        "Hem": 0.014,
+        "Holes": false,
+        "Patches": 1,
+        "Dirt": 0.3
+      }
+    },
+    {
+      "id": "point-blanket-1370",
+      "name": "Point blanket 1370",
+      "offer": {"kind": "node_group", "name": "Cloth sheet"},
+      "settings": {
+        "Seed": 5,
+        "Width": 1.37,
+        "Length": 1.83,
+        "Thickness": 0.004,
+        "Strip width": 2.0,
+        "Holes": false,
+        "Hemmed": false,
+        "Patches": 0,
+        "Creases": 0.3,
+        "Dirt": 0.6,
+        "Stripe": 0.075,
+        "Stripe place": 0.14,
+        "Points": 3,
+        "Rounded corners": 0.03,
+        "Wavy edges": 0.7
+      }
     }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Cloth sheet",
+        "kind": "node_group",
+        "file": "Cloth sheet.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {
+            "name": "Width",
+            "type": "number",
+            "unit": "m",
+            "default": 3.1,
+            "min": 0.05,
+            "max": 30.0,
+            "description": "Across the strips, along X"
+          },
+          {
+            "name": "Length",
+            "type": "number",
+            "unit": "m",
+            "default": 3.05,
+            "min": 0.05,
+            "max": 30.0,
+            "description": "Along the strips, along Y"
+          },
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.0009, "min": 0.0002, "max": 0.02},
+          {
+            "name": "Strip width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.78,
+            "min": 0.05,
+            "max": 10.0,
+            "description": "The nearest width that fits is used"
+          },
+          {"name": "Seam", "type": "number", "unit": "m", "default": 0.013, "min": 0.004, "max": 0.1, "description": "Width of the seams"},
+          {"name": "Hem", "type": "number", "unit": "m", "default": 0.04, "min": 0.005, "max": 0.3, "description": "Width of the hem"},
+          {
+            "name": "Stitch",
+            "type": "number",
+            "unit": "m",
+            "default": 0.009,
+            "min": 0.003,
+            "max": 0.05,
+            "description": "From one stitch to the next"
+          },
+          {
+            "name": "Holes",
+            "type": "boolean",
+            "default": true,
+            "description": "Stitched holes for ropes, round the edge. None at Background"
+          },
+          {
+            "name": "Hole spacing",
+            "type": "number",
+            "unit": "m",
+            "default": 0.77,
+            "min": 0.05,
+            "max": 10.0,
+            "description": "The nearest spacing that fits is used"
+          },
+          {"name": "Hole size", "type": "number", "unit": "m", "default": 0.014, "min": 0.004, "max": 0.1},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different sheet for each number"},
+          {"name": "Patches", "type": "integer", "default": 2, "min": 0, "max": 30},
+          {"name": "Patch size", "type": "number", "unit": "m", "default": 0.16, "min": 0.02, "max": 2.0},
+          {"name": "Creases", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 1.0, "description": "Soft unevenness"},
+          {"name": "Dirt", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 1.0},
+          {"name": "Hemmed", "type": "boolean", "default": true, "description": "Off leaves the edges raw, like a thick wool blanket"},
+          {
+            "name": "Stripe",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Width of the stripe at each end. 0 has none"
+          },
+          {
+            "name": "Stripe place",
+            "type": "number",
+            "unit": "m",
+            "default": 0.14,
+            "min": 0.0,
+            "max": 5.0,
+            "description": "From the end to the stripe"
+          },
+          {
+            "name": "Points",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 12,
+            "description": "Short lines at one corner that show the size"
+          },
+          {"name": "Rounded corners", "type": "number", "unit": "m", "default": 0.0, "min": 0.0, "max": 1.0},
+          {
+            "name": "Wavy edges",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Worn, uneven edges"
+          }
+        ],
+        "slots": ["Cloth", "Thread"],
+        "attributes": ["UVMap", "cavity", "grime", "stripe", "tone"]
+      },
+      {"name": "Cloth sheet", "kind": "object", "file": "Cloth sheet.blend"}
+    ]
   }
 }
